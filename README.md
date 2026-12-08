@@ -1,72 +1,100 @@
+
 # IPA Hub
 
-IPA Hub is a Windows desktop starter application for inspecting IPA archives and invoking a locally installed `ideviceinstaller` executable to install a package on a paired iOS/iPadOS device.
+**A unified iOS and iPadOS application management platform for Windows.**
 
-## Included in this build
+IPA Hub is a Windows desktop application designed to inspect, organize and install IPA packages on compatible iOS and iPadOS devices.
 
-- Dark WPF interface for Windows 10/11 x64
-- Select an `.ipa` file
-- Open and inspect the ZIP archive
-- Read basic metadata from XML `Payload/.../Info.plist`
-- Detect binary `Info.plist` and report that metadata decoding is not available in this starter build
-- Advanced options for ZIP pre-check and installation log
-- Installation through `ideviceinstaller -i <file>`
-- Process output and error capture
-- Local installation logs under `%LocalAppData%\IPAHub\Logs`
+> **Current version: 0.1.0 Unstable Beta**
+
+## Features
+
+### Available
+- Dark WPF interface
+- IPA file selection
+- ZIP archive integrity validation
+- Basic XML Info.plist inspection
+- Bundle ID and application version extraction
+- Minimum iOS version detection
+- Advanced installation settings
+- ideviceinstaller integration
+- Installation output and error logging
+- Local operation logs
+
+### Planned
+- IPA Library — centralized IPA package management
+- Advanced IPA Inspector — detailed application metadata
+- Device Manager — connected device information
+- Improved IPA Installer — installation progress and diagnostics
+- Tweak Library — tweak package management
+- Injected Tweaks — installed tweak tracking
+- Jailbreak Center — device and iOS compatibility information
 
 ## Requirements
 
-- Visual Studio 2026 with the .NET 10 Desktop Development workload
-- Windows 10/11 x64
-- A compatible `ideviceinstaller` executable available on PATH or selected in Advanced Settings
-- Apple device drivers / Apple Devices support installed
-- iPhone/iPad connected, unlocked and trusted/paired with this PC
-- An IPA that is validly signed for the target device and compatible with its iOS/iPadOS version
+- Windows 10 / 11 x64
+- .NET 10 Desktop Runtime
+- Compatible `ideviceinstaller.exe`
+- Required Apple device drivers and support components
+- Connected and trusted iOS/iPadOS device
+- Properly signed and compatible IPA package
 
-IPA Hub does **not** bypass Apple's code-signing, provisioning, pairing, or platform security requirements. It does not jailbreak a device or inject tweaks in this starter build.
+The installer executable can be configured manually or discovered in the application directory, `Tools` folder or Windows PATH.
 
-## Build
 
-1. Open `IPAHub.sln` in Visual Studio.
-2. Restore NuGet packages for the test project.
-3. Set `IPAHub.App` as the startup project.
-4. Select `x64`.
-5. Build and run.
-
-Or from a Developer PowerShell:
-
-```powershell
-dotnet restore IPAHub.sln
-dotnet build IPAHub.sln -c Release
-dotnet run --project src/IPAHub.App/IPAHub.App.csproj
 ```
 
-## Installation workflow
+## Installation Workflow
 
-1. Connect the iPhone/iPad, unlock it and accept the Trust prompt if shown.
-2. Ensure the app has a valid signature and provisioning for the target device.
-3. Select the IPA in IPA Hub.
-4. Click **Inspect** to review archive and available metadata.
-5. Configure Advanced Settings.
-6. Click **Install IPA** and confirm.
+1. Connect and unlock your iPhone or iPad.
+2. Accept the Trust prompt if required.
+3. Select an IPA package.
+4. Inspect the package metadata.
+5. Configure installation settings.
+6. Start the installation.
+7. Review the installation logs and verify the result on your device.
 
-The installer executable is an external dependency. IPA Hub passes the IPA path as a separate process argument (not through a shell). A successful process exit is the installer's report; verify the app appears on the device.
+## Project Structure
 
-## Current limitations
+```text
+IPAHub/
+├── src/
+│   ├── IPAHub.App/
+│   ├── IPAHub.Core/
+│   └── IPAHub.Infrastructure/
+├── tests/
+│   └── IPAHub.Tests/
+├── IPAHub.sln
+└── README.md
+```
 
-- Device discovery UI is not implemented yet.
-- Binary plist decoding is not implemented yet.
-- Signing/provisioning inspection is not implemented yet.
-- Tweak injection, jailbreak operations, and bypasses are intentionally not implemented.
-- Exact support depends on the installed `ideviceinstaller` build, Apple drivers, device pairing, iOS version, and IPA signing.
+| Project | Description |
+|---|---|
+| IPAHub.App | WPF desktop application |
+| IPAHub.Core | Models and service interfaces |
+| IPAHub.Infrastructure | IPA inspection and installer integration |
+| IPAHub.Tests | Unit tests |
 
-## Project layout
+## Current Limitations
 
-- `IPAHub.App` — WPF user interface
-- `IPAHub.Core` — models and service contracts
-- `IPAHub.Infrastructure` — IPA inspection and installer process integration
-- `IPAHub.Tests` — unit test project
+- IPA Library is not implemented yet.
+- Device discovery interface is not available.
+- Binary plist decoding is unavailable.
+- Signing and provisioning inspection is not implemented.
+- Tweak injection is unavailable.
+- Jailbreak operations are not implemented.
+- Installation depends on external tools, device compatibility and IPA signing.
+
+IPA Hub does not bypass Apple's code-signing, provisioning, pairing or platform security requirements.
+
+## Roadmap
+
+IPA Hub is under active development. Future releases aim to introduce a complete IPA management workflow, improved device support and additional package inspection capabilities.
 
 ## License
 
-MIT
+This project is licensed under the MIT License.
+
+---
+
+**IPA Hub Team**
