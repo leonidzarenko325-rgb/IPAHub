@@ -1,0 +1,160 @@
+<Window x:Class="IPAHub.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IPA Hub" Height="760" Width="1180" MinHeight="650" MinWidth="980"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource WindowBrush}"
+        Foreground="{StaticResource TextBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#0E1722" BorderBrush="#1D2B3A" BorderThickness="0,0,1,0">
+            <DockPanel Margin="18">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="4,8,0,30">
+                        <Border Width="38" Height="38" CornerRadius="11" Background="{StaticResource AccentBrush}">
+                            <TextBlock Text="IPA" Foreground="#07131D" FontWeight="Bold" FontSize="13"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="11,1,0,0">
+                            <TextBlock Text="IPA Hub" FontSize="20" FontWeight="SemiBold"/>
+                            <TextBlock Text="iOS application toolkit" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="WORKSPACE" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="5,0,0,10"/>
+                    <Button Content="  ◈   Dashboard" HorizontalContentAlignment="Left" Margin="0,2" Background="#20364A"/>
+                    <Button Content="  ▣   IPA Installer" HorizontalContentAlignment="Left" Margin="0,2"/>
+                    <Button Content="  ◫   IPA Inspector" HorizontalContentAlignment="Left" Margin="0,2"/>
+                    <Button Content="  ▤   IPA Library" HorizontalContentAlignment="Left" Margin="0,2"/>
+                    <TextBlock Text="TOOLS" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="5,25,0,10"/>
+                    <Button Content="  ⧉   Tweak Library" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False"/>
+                    <Button Content="  ◉   Jailbreak Center" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False"/>
+                    <Button Content="  ▣   Device Manager" HorizontalContentAlignment="Left" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,8">
+                    <Border Height="1" Background="#243548" Margin="0,0,0,14"/>
+                    <TextBlock Text="IPA HUB  ·  EARLY BUILD" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                    <TextBlock Text="Installation requires a trusted device and a valid signing setup."
+                               Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,7,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30,25,30,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="160"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="IPA Installer" FontSize="27" FontWeight="SemiBold"/>
+                    <TextBlock Text="Inspect an IPA package and install it through a connected, trusted iOS device."
+                               Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#173B35"
+                        BorderBrush="#286A5C" BorderThickness="1" CornerRadius="20" Padding="11,6">
+                    <TextBlock Text="●  Local mode" Foreground="#8CE0C1" FontSize="11"/>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{StaticResource PanelBrush}" BorderBrush="#23364A"
+                    BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="SELECTED IPA" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBlock x:Name="FileNameText" Text="No IPA selected" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="FileDetailsText" Text="Choose an .ipa file to inspect its archive and metadata."
+                                   FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Browse IPA" Click="BrowseButton_Click" Margin="8,0"/>
+                    <Button Grid.Column="2" Content="Inspect" Click="InspectButton_Click" Margin="8,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*"/>
+                    <ColumnDefinition Width="0.85*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="#23364A"
+                        BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,10,14">
+                    <StackPanel>
+                        <TextBlock Text="Package information" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,18"/>
+                        <UniformGrid Columns="2" Rows="4">
+                            <StackPanel Margin="0,0,12,16">
+                                <TextBlock Text="Bundle identifier" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="BundleIdText" Text="—" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,16">
+                                <TextBlock Text="Display name" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="DisplayNameText" Text="—" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,12,16">
+                                <TextBlock Text="Version" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="VersionText" Text="—" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,16">
+                                <TextBlock Text="Minimum iOS" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="MinimumOsText" Text="—" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="Archive status" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="ArchiveStatusText" Text="Not inspected" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Info.plist format" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                                <TextBlock x:Name="PlistFormatText" Text="—" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock x:Name="InspectionMessageText" Text="Package details will appear here."
+                                   Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="#23364A"
+                        BorderThickness="1" CornerRadius="12" Padding="20" Margin="10,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Advanced settings" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBlock Text="Installation options" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,16"/>
+                        <CheckBox x:Name="VerifyArchiveCheck" Content="Verify ZIP archive before install" IsChecked="True"
+                                  Foreground="{StaticResource TextBrush}" Margin="0,0,0,13"/>
+                        <CheckBox x:Name="SaveLogCheck" Content="Save installation log" IsChecked="True"
+                                  Foreground="{StaticResource TextBrush}" Margin="0,0,0,18"/>
+                        <TextBlock Text="ideviceinstaller executable" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                        <TextBox x:Name="InstallerPathText" Text="ideviceinstaller" Margin="0,7,0,7"
+                                 Background="#0B1420" Foreground="{StaticResource TextBrush}" BorderBrush="#2B4056"
+                                 Padding="9" CaretBrush="White"/>
+                        <TextBlock Text="Requires a compatible ideviceinstaller build, Apple device drivers, device pairing and a validly signed IPA."
+                                   Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        <Button x:Name="InstallButton" Content="Install IPA" Click="InstallButton_Click"
+                                Background="{StaticResource AccentBrush}" Foreground="#07131D" BorderThickness="0"
+                                FontWeight="SemiBold" Margin="0,22,0,0" IsEnabled="False"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="3" Background="#0A111B" BorderBrush="#23364A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,9">
+                        <TextBlock Text="Activity log" FontWeight="SemiBold"/>
+                        <TextBlock Text="  ·  Output from inspection and installation" Foreground="{StaticResource MutedBrush}" FontSize="10" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBox x:Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             Background="Transparent" Foreground="#B8C8D8" BorderThickness="0" FontFamily="Consolas"
+                             FontSize="11" AcceptsReturn="True"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

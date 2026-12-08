@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>IPA Hub</AssemblyName>
+    <RootNamespace>IPAHub.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IPAHub.Core\IPAHub.Core.csproj" />
+    <ProjectReference Include="..\IPAHub.Infrastructure\IPAHub.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
